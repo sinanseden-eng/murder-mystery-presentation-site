@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackwood Academy: Teacher Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Oswald', sans-serif;
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+            background-image: 
+                radial-gradient(circle at 50% 0%, #3f0000 0%, transparent 40%),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+        .typewriter { font-family: 'Courier Prime', monospace; }
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 50, 50, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+        }
+        .slide { display: none; animation: fadeIn 0.5s ease-in-out; }
+        .slide.active { display: flex; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes siren {
+            0% { background-color: #0a0a0a; }
+            50% { background-color: #7f1d1d; }
+            100% { background-color: #0a0a0a; }
+        }
+        .evidence-flash { animation: siren 1s ease-in-out 3; }
+
+        /* Navigation Buttons */
+        .nav-btn {
+            transition: all 0.2s;
+        }
+        .nav-btn:hover { background-color: #ef4444; color: white; border-color: #ef4444; }
+        .nav-btn.active-nav { background-color: #dc2626; color: white; border-color: #dc2626; }
+    </style>
+</head>
+<body class="h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <nav class="w-full bg-black/80 border-b border-red-900/50 p-4 flex justify-between items-center z-50">
+        <div class="flex items-center gap-3">
+            <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 tracking-widest uppercase">Live Case</span>
+            <span class="text-zinc-400 typewriter text-sm">BLACKWOOD ACADEMY</span>
+        </div>
+        <div class="flex gap-2" id="nav-container">
+            <button onclick="goToSlide(1)" class="nav-btn active-nav border border-zinc-700 text-zinc-300 px-4 py-1.5 text-sm uppercase tracking-wider rounded">1. The Briefing</button>
+            <button onclick="goToSlide(2)" class="nav-btn border border-zinc-700 text-zinc-300 px-4 py-1.5 text-sm uppercase tracking-wider rounded">2. Rules</button>
+            <button onclick="goToSlide(3)" class="nav-btn border border-zinc-700 text-zinc-300 px-4 py-1.5 text-sm uppercase tracking-wider rounded">3. Mingling</button>
+            <button onclick="goToSlide(4)" class="nav-btn border border-zinc-700 text-zinc-300 px-4 py-1.5 text-sm uppercase tracking-wider rounded">4. Town Hall</button>
+            <button onclick="goToSlide(5)" class="nav-btn border border-zinc-700 text-zinc-300 px-4 py-1.5 text-sm uppercase tracking-wider rounded">5. Verdict</button>
+        </div>
+    </nav>
+
+    <!-- Main Presentation Area -->
+    <main class="flex-grow flex items-center justify-center p-6 relative">
+
+        <!-- SLIDE 1: THE BRIEFING -->
+        <div id="slide-1" class="slide active flex-col w-full max-w-5xl">
+            <div class="text-center mb-10">
+                <h1 class="text-6xl md:text-7xl font-bold uppercase tracking-tight text-white mb-4 text-shadow-lg">Murder at Blackwood</h1>
+                <p class="text-xl text-red-500 typewriter uppercase tracking-[0.3em]">Stage 1: The Briefing</p>
+            </div>
+            
+            <div class="glass-panel p-8 md:p-12 rounded-xl grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-red-500 text-sm font-bold tracking-widest uppercase mb-1">The Victim</h3>
+                        <p class="text-3xl text-white">Mr. Adrian Blackwood</p>
+                        <p class="text-zinc-400 typewriter mt-1">Strict Headmaster of the Academy.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-red-500 text-sm font-bold tracking-widest uppercase mb-1">Time of Death</h3>
+                        <p class="text-3xl text-white">6:00 PM – 6:20 PM</p>
+                        <p class="text-zinc-400 typewriter mt-1">Body was discovered at 6:25 PM.</p>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-red-500 text-sm font-bold tracking-widest uppercase mb-1">Crime Scene</h3>
+                        <p class="text-3xl text-white">Trophy Hall</p>
+                        <p class="text-zinc-400 typewriter mt-1">Lights flickered prior to discovery.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-red-500 text-sm font-bold tracking-widest uppercase mb-1">Cause & Anomalies</h3>
+                        <p class="text-2xl text-white leading-snug">Blunt force trauma.</p>
+                        <p class="text-zinc-400 typewriter mt-1 border-l-2 border-red-500 pl-3">Security cameras mysteriously shut down for exactly 8 minutes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: THE RULES (Dos & Don'ts) -->
+        <div id="slide-2" class="slide flex-col w-full max-w-6xl">
+            <div class="text-center mb-8">
+                <h2 class="text-5xl font-bold uppercase tracking-tight text-white mb-2">Rules of Engagement</h2>
+                <p class="text-lg text-zinc-400 typewriter">Read carefully before the investigation begins.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- DOS -->
+                <div class="glass-panel p-8 rounded-xl border-t-4 border-t-emerald-500">
+                    <h3 class="text-2xl font-bold text-emerald-400 mb-6 uppercase flex items-center gap-3">
+                        <span class="text-3xl">✅</span> The "Dos"
+                    </h3>
+                    <ul class="space-y-5 text-lg text-zinc-200">
+                        <li><strong class="text-emerald-300">DO use your Blueprint:</strong> If you don't know what to say, just read the exact sentences on your card.</li>
+                        <li><strong class="text-emerald-300">DO use Unit 5 Vocab:</strong> Try to naturally use words like <em>blame, consequences,</em> and <em>get defensive</em>.</li>
+                        <li><strong class="text-emerald-300">DO pursue your objective:</strong> Don't wander. If your card says "Find the person with wet shoes," look at shoes!</li>
+                        <li><strong class="text-emerald-300">DO stay in character:</strong> If your card says you are emotional, act emotional!</li>
+                    </ul>
+                </div>
+
+                <!-- DON'TS -->
+                <div class="glass-panel p-8 rounded-xl border-t-4 border-t-red-600">
+                    <h3 class="text-2xl font-bold text-red-500 mb-6 uppercase flex items-center gap-3">
+                        <span class="text-3xl">🛑</span> The "Don'ts"
+                    </h3>
+                    <ul class="space-y-5 text-lg text-zinc-200">
+                        <li><strong class="text-red-400">DO NOT show your card:</strong> The "Top Secret" and "Critical Rule" sections are for your eyes only.</li>
+                        <li><strong class="text-red-400">DO NOT invent random facts:</strong> Stick strictly to your card. If you invent a lie, you will break the logic of the mystery.</li>
+                        <li><strong class="text-red-400">DO NOT reveal secrets easily:</strong> Don't give up your clues immediately. Make the other detectives work for it!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: MINGLING & TIMERS -->
+        <div id="slide-3" class="slide flex-col items-center w-full max-w-5xl">
+            <h2 class="text-4xl text-red-500 uppercase font-bold tracking-widest mb-4">Stage 2: Mingling</h2>
+            <p class="text-xl text-zinc-300 typewriter mb-10 text-center max-w-2xl">Stand up. Interview your suspects. You must use the grammar below to make your deductions.</p>
+            
+            <div class="glass-panel p-8 rounded-2xl w-full flex flex-col items-center mb-8">
+                <div class="text-[10rem] font-bold text-white font-mono leading-none tracking-wider mb-6" id="timer-display">
+                    20:00
+                </div>
+                <div class="flex gap-4">
+                    <button onclick="startTimer()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded text-xl font-bold uppercase tracking-widest transition">Start</button>
+                    <button onclick="pauseTimer()" class="bg-zinc-700 hover:bg-zinc-600 text-white px-8 py-3 rounded text-xl font-bold uppercase tracking-widest transition">Pause</button>
+                    <button onclick="resetTimer()" class="bg-red-900 hover:bg-red-800 text-white px-8 py-3 rounded text-xl font-bold uppercase tracking-widest transition">Reset</button>
+                </div>
+            </div>
+
+            <!-- Target Grammar -->
+            <div class="w-full bg-zinc-900/80 border border-zinc-700 rounded-xl p-6 flex justify-around text-center">
+                <div>
+                    <p class="text-zinc-500 text-sm font-bold uppercase mb-1">95% Certain (Yes)</p>
+                    <p class="text-2xl text-white typewriter">"Must have + V3"</p>
+                </div>
+                <div>
+                    <p class="text-zinc-500 text-sm font-bold uppercase mb-1">50% Possible</p>
+                    <p class="text-2xl text-white typewriter">"Might/Could have + V3"</p>
+                </div>
+                <div>
+                    <p class="text-zinc-500 text-sm font-bold uppercase mb-1">95% Certain (No)</p>
+                    <p class="text-2xl text-white typewriter">"Can't have + V3"</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: TOWN HALL (Inquiry & Evidence) -->
+        <div id="slide-4" class="slide flex-col w-full max-w-6xl">
+            <div class="text-center mb-8">
+                <h2 class="text-5xl font-bold uppercase tracking-tight text-white mb-2">Stage 3: Town Hall</h2>
+                <p class="text-lg text-zinc-400 typewriter">Take a seat. The Lead Detective will now guide the inquiry.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Discussion Prompts -->
+                <div class="glass-panel p-8 rounded-xl">
+                    <h3 class="text-2xl font-bold text-red-500 mb-6 uppercase border-b border-red-900/50 pb-2">Inquiry Prompts</h3>
+                    <ul class="space-y-6 text-xl text-zinc-200 typewriter">
+                        <li class="flex gap-3"><span class="text-red-500">▶</span> Let's establish a timeline. Who heard or saw something between 6:00 and 6:15?</li>
+                        <li class="flex gap-3"><span class="text-red-500">▶</span> Janitor, what did you notice about the floor? Did anyone see someone running?</li>
+                        <li class="flex gap-3"><span class="text-red-500">▶</span> Nurse, I understand someone came to you with an injury. Who was it?</li>
+                        <li class="flex gap-3"><span class="text-red-500">▶</span> IT Tech, exactly how did the security cameras go down?</li>
+                    </ul>
+                </div>
+
+                <!-- Evidence Drops -->
+                <div class="glass-panel p-6 rounded-xl flex flex-col justify-center border border-dashed border-zinc-600">
+                    <h3 class="text-center text-zinc-400 font-bold uppercase tracking-widest mb-4">Police Dispatch Updates</h3>
+                    
+                    <div class="space-y-3">
+                        <button onclick="showEvidence(1)" class="w-full bg-zinc-800 hover:bg-red-900 text-white border border-zinc-600 hover:border-red-500 p-4 rounded-lg text-left transition-all group flex justify-between items-center">
+                            <span class="text-lg font-bold uppercase">Drop Evidence #1: The Weapon</span>
+                            <span class="text-zinc-500 group-hover:text-red-300">Release Clue →</span>
+                        </button>
+                        <button onclick="showEvidence(2)" class="w-full bg-zinc-800 hover:bg-red-900 text-white border border-zinc-600 hover:border-red-500 p-4 rounded-lg text-left transition-all group flex justify-between items-center">
+                            <span class="text-lg font-bold uppercase">Drop Evidence #2: The Injury</span>
+                            <span class="text-zinc-500 group-hover:text-red-300">Release Clue →</span>
+                        </button>
+                        <button onclick="showEvidence(3)" class="w-full bg-zinc-800 hover:bg-red-900 text-white border border-zinc-600 hover:border-red-500 p-4 rounded-lg text-left transition-all group flex justify-between items-center">
+                            <span class="text-lg font-bold uppercase">Drop Evidence #3: The Cameras</span>
+                            <span class="text-zinc-500 group-hover:text-red-300">Release Clue →</span>
+                        </button>
+                        <button onclick="showEvidence(4)" class="w-full bg-zinc-800 hover:bg-red-900 text-white border border-zinc-600 hover:border-red-500 p-4 rounded-lg text-left transition-all group flex justify-between items-center border-l-4 border-l-red-500">
+                            <span class="text-lg font-bold uppercase">Drop Evidence #4: The Witness</span>
+                            <span class="text-zinc-500 group-hover:text-red-300">Final Clue →</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: THE VERDICT -->
+        <div id="slide-5" class="slide flex-col w-full max-w-5xl items-center">
+            <h2 class="text-5xl font-bold uppercase tracking-tight text-white mb-6 text-center">Stage 4: The Verdict</h2>
+            <div class="bg-red-950/30 border border-red-900 p-6 rounded-xl text-center mb-10 w-full">
+                <p class="text-2xl text-white typewriter">"I think it <strong class="text-red-400">must have been</strong> the [Role] because..."</p>
+            </div>
+
+            <button onclick="revealVerdict()" class="bg-red-700 hover:bg-red-600 text-white px-10 py-5 rounded-full text-2xl font-bold uppercase tracking-widest shadow-[0_0_30px_rgba(220,38,38,0.5)] transition-all mb-8" id="btn-reveal">
+                Declassify Solution
+            </button>
+
+            <!-- Hidden Solution -->
+            <div id="solution-box" class="hidden glass-panel p-8 rounded-xl w-full border-2 border-red-500">
+                <h3 class="text-center text-zinc-400 uppercase tracking-widest text-sm mb-2">The Murderer Is:</h3>
+                <h2 class="text-5xl font-black text-red-500 uppercase text-center mb-8 pb-4 border-b border-red-900/50">The Vice Principal</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-lg text-zinc-200 typewriter">
+                    <ul class="space-y-3 list-disc pl-5">
+                        <li><strong>Cameras:</strong> Turned them off using the IT password (saw it written down).</li>
+                        <li><strong>Weapon:</strong> Used the heavy metal trophy from the Science Lab.</li>
+                        <li><strong>The Floor:</strong> Slipped on the Janitor's wet floor.</li>
+                    </ul>
+                    <ul class="space-y-3 list-disc pl-5">
+                        <li><strong>The Injury:</strong> Went to the Nurse with a "paper cut" excuse.</li>
+                        <li><strong>The Access:</strong> Secretly used the Janitor's missing master key.</li>
+                        <li><strong>The Witness:</strong> Formal shoes matched the final evidence drop.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FULLSCREEN EVIDENCE MODAL -->
+    <div id="evidence-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/95 backdrop-blur-md">
+        <div class="text-center max-w-5xl px-6">
+            <p class="text-red-600 font-bold uppercase tracking-[0.5em] mb-6 text-xl">New Evidence Acquired</p>
+            <h2 id="evidence-text" class="text-4xl md:text-6xl font-black text-white leading-tight mb-12"></h2>
+            <button onclick="closeEvidence()" class="border border-zinc-500 text-zinc-400 hover:text-white hover:border-white px-8 py-3 rounded uppercase tracking-widest transition">
+                Close Clue
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- Slide Navigation Logic ---
+        function goToSlide(slideIndex) {
+            // Hide all slides
+            document.querySelectorAll('.slide').forEach(el => el.classList.remove('active'));
+            // Remove active state from all buttons
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active-nav'));
+            
+            // Show target slide
+            document.getElementById(`slide-${slideIndex}`).classList.add('active');
+            // Highlight target button
+            document.querySelector(`.nav-btn:nth-child(${slideIndex})`).classList.add('active-nav');
+        }
+
+        // --- Timer Logic ---
+        let timeInSeconds = 20 * 60; // 20 minutes
+        let timerInterval = null;
+        let isRunning = false;
+        const timerDisplay = document.getElementById('timer-display');
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timeInSeconds / 60).toString().padStart(2, '0');
+            const s = (timeInSeconds % 60).toString().padStart(2, '0');
+            timerDisplay.textContent = `${m}:${s}`;
+            
+            // Turn red if under 2 minutes
+            if (timeInSeconds <= 120) {
+                timerDisplay.classList.add('text-red-500');
+                timerDisplay.classList.remove('text-white');
+            } else {
+                timerDisplay.classList.remove('text-red-500');
+                timerDisplay.classList.add('text-white');
+            }
+        }
+
+        function startTimer() {
+            if (isRunning) return;
+            isRunning = true;
+            timerInterval = setInterval(() => {
+                if (timeInSeconds > 0) {
+                    timeInSeconds--;
+                    updateTimerDisplay();
+                } else {
+                    pauseTimer();
+                    timerDisplay.textContent = "TIME UP";
+                    timerDisplay.classList.add('animate-pulse');
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            isRunning = false;
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timeInSeconds = 20 * 60;
+            timerDisplay.classList.remove('animate-pulse', 'text-red-500');
+            timerDisplay.classList.add('text-white');
+            updateTimerDisplay();
+        }
+
+        // --- Evidence Modal Logic ---
+        const evidenceContent = {
+            1: "Forensics confirm the victim was struck by a heavy object made of solid brass. Traces of dark paint were found near the wound.",
+            2: "A single drop of fresh blood, NOT belonging to the victim, was found near the light switch. The killer was bleeding.",
+            3: "Cyber security just cracked the camera system. It wasn't a glitch. Someone logged in at 5:58 PM using a highly classified admin password.",
+            4: "A partial footprint in the hallway water shows the imprint of a highly polished leather dress shoe. Definitely not a student's sneaker."
+        };
+
+        function showEvidence(id) {
+            document.getElementById('evidence-text').textContent = evidenceContent[id];
+            document.getElementById('evidence-modal').classList.remove('hidden');
+            document.getElementById('evidence-modal').classList.add('flex');
+            
+            // Trigger visual alarm
+            document.body.classList.add('evidence-flash');
+            setTimeout(() => {
+                document.body.classList.remove('evidence-flash');
+            }, 3000);
+        }
+
+        function closeEvidence() {
+            document.getElementById('evidence-modal').classList.add('hidden');
+            document.getElementById('evidence-modal').classList.remove('flex');
+        }
+
+        // --- Verdict Reveal Logic ---
+        function revealVerdict() {
+            document.getElementById('btn-reveal').classList.add('hidden');
+            const solBox = document.getElementById('solution-box');
+            solBox.classList.remove('hidden');
+            
+            // Scroll down a bit to show solution smoothly
+            setTimeout(() => {
+                solBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+    </script>
+</body>
+</html>
